@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <!-- iOS 主屏幕优化 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="恋爱日记">
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
   <title>我们的恋爱日记</title>
-  <!-- html2canvas 备用提示：如网络慢或离线，导出功能会提示加载失败 -->
   <script>
-    // 检测 html2canvas 是否可用，若加载失败则提供降级方案
     window.HTML2CANVAS_LOADED = false;
     window.addEventListener('error', function(e) {
       if (e.target && e.target.tagName === 'SCRIPT' && e.target.src.indexOf('html2canvas') > -1) {
@@ -21,11 +18,7 @@
   </script>
   <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js" onload="window.HTML2CANVAS_LOADED=true"></script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: #FFF5F5;
@@ -33,53 +26,32 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      padding-bottom: 80px;
+      padding-bottom: env(safe-area-inset-bottom, 80px);
       -webkit-tap-highlight-color: transparent;
     }
-
     .app-container {
       width: 100%;
       max-width: 480px;
       background: #FFF5F5;
       position: relative;
       padding: 20px 16px 40px;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
     }
-
     @media (min-width: 768px) {
       .app-container {
         max-width: 800px;
         padding: 30px 40px 60px;
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
       }
-      .card {
-        padding: 24px 28px;
-      }
-      .card-title {
-        font-size: 22px;
-      }
-      .card-preview {
-        font-size: 16px;
-      }
-      .detail-title {
-        font-size: 32px;
-      }
-      .detail-content {
-        font-size: 18px;
-        line-height: 1.8;
-      }
-      .fab {
-        right: calc(50% - 380px);
-        bottom: 40px;
-      }
-      .settings-icon {
-        top: 30px;
-        right: 40px;
-      }
-      .banner {
-        padding: 24px 28px;
-      }
-      .banner-text {
-        font-size: 22px;
-      }
+      .card { padding: 28px 32px; }
+      .card-title { font-size: 22px; }
+      .card-preview { font-size: 16px; line-height: 1.6; }
+      .detail-title { font-size: 32px; }
+      .detail-content { font-size: 18px; line-height: 1.8; }
+      .fab { right: calc(50% - 380px); bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+      .settings-icon { top: 30px; right: 40px; }
+      .banner { padding: 24px 28px; }
+      .banner-text { font-size: 22px; }
     }
 
     .view { display: none; padding-bottom: 20px; }
@@ -91,13 +63,14 @@
       margin-bottom: 8px;
       text-align: center;
       box-shadow: 0 4px 10px rgba(211, 107, 107, 0.1);
+      padding: 20px 24px;
     }
     .banner-text { font-size: 18px; font-weight: 600; color: #D36B6B; letter-spacing: 0.5px; }
     .banner-sub { font-size: 13px; color: #C97A7A; margin-top: 6px; }
 
     .history-btn {
       background: #fff; border: 1px solid #F1D1D1; border-radius: 20px;
-      padding: 8px 16px; font-size: 14px; color: #E57373; margin-bottom: 12px;
+      padding: 10px 18px; font-size: 14px; color: #E57373; margin-bottom: 12px;
       display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
@@ -105,7 +78,7 @@
 
     .filter-info {
       display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
-      background: #fff; padding: 10px 16px; border-radius: 14px; font-size: 14px; color: #D36B6B;
+      background: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px; color: #D36B6B;
     }
     .filter-info .clear-filter {
       background: #E57373; color: #fff; border: none; border-radius: 12px;
@@ -114,11 +87,16 @@
 
     .card {
       background: #fff; border-radius: 20px;
-      margin-bottom: 16px; box-shadow: 0 4px 15px rgba(211, 107, 107, 0.08);
-      transition: all 0.2s ease; cursor: pointer; border: 1px solid transparent;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(211, 107, 107, 0.08);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      padding: 22px 24px;
+      word-wrap: break-word;
     }
     .card:active { transform: scale(0.98); border-color: #FFD1D1; }
-    .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .card-avatar {
       width: 36px; height: 36px; border-radius: 18px; background: #FEE;
       overflow: hidden; flex-shrink: 0; border: 2px solid #FFD1D1;
@@ -129,15 +107,21 @@
     .card-time { font-size: 12px; color: #bbb; margin-top: 2px; }
     .card-mood { font-size: 28px; }
     .card-title {
-      font-size: 20px; font-weight: 700; color: #333; margin-bottom: 6px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 20px; font-weight: 700; color: #333; margin-bottom: 8px;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.3;
     }
     .card-preview {
-      font-size: 15px; color: #666; line-height: 1.5;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 15px; color: #666; line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
     }
     .card-thumbnail {
-      width: 80px; height: 80px; object-fit: cover; border-radius: 12px; margin-top: 10px;
+      width: 80px; height: 80px; object-fit: cover; border-radius: 12px; margin-top: 12px;
     }
     .empty-state { text-align: center; padding: 80px 20px; color: #aaa; font-size: 17px; }
     .empty-state .empty-emoji { font-size: 48px; margin-bottom: 16px; }
@@ -145,22 +129,12 @@
     .fab {
       position: fixed;
       right: 24px;
-      bottom: 30px;
-      width: 60px;
-      height: 60px;
-      border-radius: 30px;
-      background: #E57373;
-      color: #fff;
-      font-size: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+      width: 60px; height: 60px; border-radius: 30px;
+      background: #E57373; color: #fff; font-size: 32px;
+      display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 20px rgba(229, 115, 115, 0.4);
-      border: none;
-      cursor: pointer;
-      z-index: 10;
-      transition: transform 0.2s;
-      line-height: 1;
+      border: none; cursor: pointer; z-index: 10; transition: transform 0.2s; line-height: 1;
       -webkit-tap-highlight-color: transparent;
     }
     .fab:active { transform: scale(0.92); }
@@ -183,20 +157,14 @@
       width: 100%; background: #fff; border: 1px solid #F1D1D1;
       border-radius: 14px; padding: 14px 16px; font-size: 16px;
       color: #333; outline: none; transition: border 0.2s; font-family: inherit;
-      -webkit-appearance: none; /* 去除 iOS 默认样式 */
+      -webkit-appearance: none;
     }
     .input-field:focus { border-color: #E57373; }
     textarea.input-field { min-height: 140px; resize: vertical; }
 
-    .datetime-row {
-      display: flex; gap: 10px; align-items: center;
-    }
-    .datetime-row .input-field {
-      flex: 1;
-    }
-    .datetime-separator {
-      font-size: 16px; color: #888; margin-top: 20px;
-    }
+    .datetime-row { display: flex; gap: 10px; align-items: center; }
+    .datetime-row .input-field { flex: 1; }
+    .datetime-separator { font-size: 16px; color: #888; margin-top: 20px; }
 
     .photo-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -237,9 +205,7 @@
     .detail-date { font-size: 18px; color: #888; text-align: center; font-weight: 300; margin: 8px 0 4px; }
     .detail-time { font-size: 15px; color: #aaa; text-align: center; margin-bottom: 8px; }
     .detail-avatar { display: flex; justify-content: center; margin: 10px 0; }
-    .detail-avatar img {
-      width: 80px; height: 80px; border-radius: 40px; object-fit: cover; border: 3px solid #FFD1D1;
-    }
+    .detail-avatar img { width: 80px; height: 80px; border-radius: 40px; object-fit: cover; border: 3px solid #FFD1D1; }
     .detail-mood { text-align: center; margin-bottom: 16px; }
     .detail-mood-tag {
       display: inline-block; background: #FFEAEA; color: #E57373;
@@ -249,12 +215,8 @@
       font-size: 28px; font-weight: 800; color: #444; text-align: center;
       margin-bottom: 18px; line-height: 1.3;
     }
-    .detail-image {
-      width: 100%; height: auto; border-radius: 24px; margin-bottom: 24px; object-fit: contain;
-    }
-    .detail-content {
-      font-size: 17px; line-height: 1.7; color: #333; white-space: pre-wrap; word-break: break-word;
-    }
+    .detail-image { width: 100%; height: auto; border-radius: 24px; margin-bottom: 24px; object-fit: contain; }
+    .detail-content { font-size: 17px; line-height: 1.7; color: #333; white-space: pre-wrap; word-break: break-word; }
     .detail-footer { text-align: center; margin-top: 36px; color: #D36B6B; font-style: italic; font-size: 14px; }
     .export-btn {
       display: block; margin: 20px auto 0; background: #fff;
@@ -272,18 +234,11 @@
     .delete-btn:active { background: #FFF0F0; }
 
     .settings-icon {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: none;
-      border: none;
-      font-size: 24px;
-      cursor: pointer;
-      z-index: 5;
+      position: absolute; top: 16px; right: 16px; background: none;
+      border: none; font-size: 24px; cursor: pointer; z-index: 5;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 模态弹窗 */
     .modal-overlay {
       display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0,0,0,0.4); z-index: 100; justify-content: center; align-items: center;
@@ -294,7 +249,7 @@
       background: #fff; border-radius: 20px; padding: 20px;
       width: 90%; max-width: 400px; max-height: 70vh; overflow-y: auto;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      -webkit-overflow-scrolling: touch; /* iOS 顺滑滚动 */
+      -webkit-overflow-scrolling: touch;
     }
     .modal-box h3 { font-size: 18px; color: #D36B6B; margin-bottom: 16px; text-align: center; }
     .date-list-item {
@@ -322,7 +277,6 @@
 </head>
 <body>
   <div class="app-container" id="appContainer">
-    <!-- 主页 -->
     <div id="homeView" class="view active">
       <button class="settings-icon" id="settingsBtn" title="设置纪念日">⚙️</button>
       <div class="banner">
@@ -335,17 +289,14 @@
       <button class="fab" id="addDiaryBtn">＋</button>
     </div>
 
-    <!-- 写日记 -->
     <div id="writeView" class="view">
       <button class="back-btn" id="backFromWrite">← 返回</button>
-
       <label class="form-label">日期与时间</label>
       <div class="datetime-row">
         <input type="date" id="dateInput" class="input-field">
         <span class="datetime-separator">⌚</span>
         <input type="time" id="timeInput" class="input-field">
       </div>
-
       <label class="form-label">今天的心情</label>
       <div class="mood-selector" id="moodSelector">
         <div class="mood-btn active" data-mood="sweet"><span class="mood-emoji">🥰</span>甜蜜</div>
@@ -357,36 +308,27 @@
         <div class="mood-btn" data-mood="fear"><span class="mood-emoji">😱</span>惊恐</div>
         <div class="mood-btn" data-mood="wronged"><span class="mood-emoji">😢</span>委屈</div>
       </div>
-
       <label class="form-label">标题</label>
       <input type="text" class="input-field" id="titleInput" placeholder="例如：第一次一起看日落" maxlength="50">
-
       <label class="form-label">头像（可选）</label>
       <div class="avatar-preview-container">
-        <div class="avatar-circle" id="avatarPreview">
-          <span style="font-size:24px; color:#ccc;">👤</span>
-        </div>
+        <div class="avatar-circle" id="avatarPreview"><span style="font-size:24px; color:#ccc;">👤</span></div>
         <button class="photo-btn" id="avatarBtn" type="button">选择头像</button>
         <input type="file" id="avatarInput" accept="image/*" style="display: none;">
       </div>
-
       <label class="form-label">正文</label>
       <textarea class="input-field" id="contentInput" placeholder="记录今天的小美好..."></textarea>
-
       <button class="photo-btn" id="photoBtn" type="button">📷 添加照片</button>
       <input type="file" id="photoInput" accept="image/*" style="display: none;">
       <img id="previewImage" class="preview-image" alt="预览图片">
-
       <button class="save-btn" id="saveDiaryBtn">保存日记</button>
     </div>
 
-    <!-- 详情 -->
     <div id="detailView" class="view">
       <button class="back-btn" id="backFromDetail">← 返回</button>
       <div id="detailContent"></div>
     </div>
 
-    <!-- 历史弹窗 -->
     <div class="modal-overlay" id="historyModal">
       <div class="modal-box">
         <h3>📅 有日记的日期</h3>
@@ -395,7 +337,6 @@
       </div>
     </div>
 
-    <!-- 导出弹窗 -->
     <div class="modal-overlay" id="exportModal">
       <div class="modal-box">
         <h3>📸 日记图片已生成</h3>
@@ -410,12 +351,8 @@
     (function() {
       const STORAGE_KEY = 'love_diary_entries';
       const ANNIVERSARY_KEY = 'love_anniversary';
+      let currentView = 'home', currentEntryId = null, filterDate = null;
 
-      let currentView = 'home';
-      let currentEntryId = null;
-      let filterDate = null;
-
-      // DOM
       const homeView = document.getElementById('homeView');
       const writeView = document.getElementById('writeView');
       const detailView = document.getElementById('detailView');
@@ -448,402 +385,163 @@
       const exportPreviewImg = document.getElementById('exportPreviewImg');
       const closeExportModal = document.getElementById('closeExportModal');
 
-      let selectedMood = 'sweet';
-      let imageDataUrl = null;
-      let avatarDataUrl = null;
+      let selectedMood = 'sweet', imageDataUrl = null, avatarDataUrl = null;
 
-      function formatDate(dateStr) {
-        const d = new Date(dateStr);
-        const year = d.getFullYear();
-        const month = d.getMonth() + 1;
-        const day = d.getDate();
-        const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
-        return `${year}年${month}月${day}日 星期${weekdays[d.getDay()]}`;
-      }
+      function formatDate(d) { const n = new Date(d); return `${n.getFullYear()}年${n.getMonth()+1}月${n.getDate()}日 星期${['日','一','二','三','四','五','六'][n.getDay()]}`; }
+      function shortDate(d) { const n = new Date(d); return `${n.getFullYear()}年${n.getMonth()+1}月${n.getDate()}日`; }
+      function extractTime(d) { const n = new Date(d); return `${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}`; }
 
-      function shortDate(dateStr) {
-        const d = new Date(dateStr);
-        const year = d.getFullYear();
-        const month = d.getMonth() + 1;
-        const day = d.getDate();
-        return `${year}年${month}月${day}日`;
-      }
-
-      function extractTime(dateStr) {
-        const d = new Date(dateStr);
-        const hours = d.getHours().toString().padStart(2, '0');
-        const minutes = d.getMinutes().toString().padStart(2, '0');
-        return `${hours}:${minutes}`;
-      }
-
-      function getEntries() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-        catch (e) { return []; }
-      }
-
-      function saveEntries(entries) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
-        catch (e) { alert('保存失败，可能浏览器存储空间不足或处于隐私模式。'); }
-      }
-
-      function getAnniversary() {
-        try { return localStorage.getItem(ANNIVERSARY_KEY); }
-        catch (e) { return null; }
-      }
-
-      function setAnniversary(dateStr) {
-        try { localStorage.setItem(ANNIVERSARY_KEY, dateStr); }
-        catch (e) { alert('保存纪念日失败。'); }
-      }
+      function getEntries() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; } }
+      function saveEntries(entries) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch(e) { alert('保存失败，请检查浏览器存储空间或是否处于隐私模式。'); } }
+      function getAnniversary() { try { return localStorage.getItem(ANNIVERSARY_KEY); } catch(e) { return null; } }
+      function setAnniversary(d) { try { localStorage.setItem(ANNIVERSARY_KEY, d); } catch(e) { alert('保存纪念日失败。'); } }
 
       function calculateDaysTogether() {
-        const annDate = getAnniversary();
-        if (!annDate) return null;
-        const start = new Date(annDate);
-        const today = new Date();
-        return Math.floor((today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+        const a = getAnniversary(); if(!a) return null;
+        const start = new Date(a), today = new Date();
+        return Math.floor((today.getTime()-start.getTime())/86400000);
       }
 
       function updateBanner() {
-        const days = calculateDaysTogether();
-        const annDate = getAnniversary();
-        if (days !== null && days >= 0) {
-          daysBanner.textContent = `❤️ 我们在一起的第 ${days} 天 ❤️`;
-          anniversarySub.textContent = `纪念日: ${shortDate(annDate)}`;
-        } else if (annDate) {
-          daysBanner.textContent = `❤️ 我们的纪念日 ❤️`;
-          anniversarySub.textContent = `纪念日: ${shortDate(annDate)}`;
-        } else {
-          daysBanner.textContent = `❤️ 设置属于你们的日子 ❤️`;
-          anniversarySub.textContent = '点击右上角设置纪念日';
-        }
+        const days = calculateDaysTogether(), ann = getAnniversary();
+        if(days!==null && days>=0) { daysBanner.textContent = `❤️ 我们在一起的第 ${days} 天 ❤️`; anniversarySub.textContent = `纪念日: ${shortDate(ann)}`; }
+        else if(ann) { daysBanner.textContent = `❤️ 我们的纪念日 ❤️`; anniversarySub.textContent = `纪念日: ${shortDate(ann)}`; }
+        else { daysBanner.textContent = `❤️ 设置属于你们的日子 ❤️`; anniversarySub.textContent = '点击右上角设置纪念日'; }
       }
 
-      const moodEmojiMap = {
-        happy: '😊', sweet: '🥰', miss: '😔', angry: '😠', calm: '😌',
-        cry: '😭', fear: '😱', wronged: '😢'
-      };
-      const moodLabelMap = {
-        happy: '开心', sweet: '甜蜜', miss: '想念', angry: '生气', calm: '平淡',
-        cry: '大哭', fear: '惊恐', wronged: '委屈'
-      };
+      const moodEmojiMap = { happy:'😊', sweet:'🥰', miss:'😔', angry:'😠', calm:'😌', cry:'😭', fear:'😱', wronged:'😢' };
+      const moodLabelMap = { happy:'开心', sweet:'甜蜜', miss:'想念', angry:'生气', calm:'平淡', cry:'大哭', fear:'惊恐', wronged:'委屈' };
 
-      function showView(viewName) {
-        homeView.classList.remove('active');
-        writeView.classList.remove('active');
-        detailView.classList.remove('active');
-        if (viewName === 'home') {
-          homeView.classList.add('active');
-          renderDiaryList();
-          updateBanner();
-        } else if (viewName === 'write') {
-          writeView.classList.add('active');
-          const now = new Date();
-          dateInput.value = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}-${now.getDate().toString().padStart(2,'0')}`;
-          timeInput.value = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
-        } else if (viewName === 'detail') {
-          detailView.classList.add('active');
-        }
-        currentView = viewName;
+      function showView(v) {
+        homeView.classList.remove('active'); writeView.classList.remove('active'); detailView.classList.remove('active');
+        if(v==='home') { homeView.classList.add('active'); renderDiaryList(); updateBanner(); }
+        else if(v==='write') { writeView.classList.add('active'); const now=new Date(); dateInput.value=`${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}-${now.getDate().toString().padStart(2,'0')}`; timeInput.value=`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`; }
+        else if(v==='detail') detailView.classList.add('active');
+        currentView=v;
       }
 
       function renderDiaryList() {
-        const entries = getEntries();
-        entries.sort((a, b) => new Date(a.date) - new Date(b.date));
+        const entries = getEntries().sort((a,b)=>new Date(a.date)-new Date(b.date));
+        const filtered = filterDate ? entries.filter(e=>shortDate(e.date)===filterDate) : entries;
+        if(filterDate) { filterInfo.style.display='flex'; filterInfo.innerHTML=`📅 正在查看 ${filterDate} 的日记 <button class="clear-filter" id="clearFilterBtn">查看全部</button>`; }
+        else filterInfo.style.display='none';
 
-        let filtered = entries;
-        if (filterDate) {
-          filtered = entries.filter(e => shortDate(e.date) === filterDate);
-        }
-
-        if (filterDate) {
-          filterInfo.style.display = 'flex';
-          filterInfo.innerHTML = `📅 正在查看 ${filterDate} 的日记 <button class="clear-filter" id="clearFilterBtn">查看全部</button>`;
-        } else {
-          filterInfo.style.display = 'none';
-        }
-
-        if (filtered.length === 0) {
-          diaryListEl.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-emoji">📖</div>
-              <p>${filterDate ? '该日期没有日记' : '还没有日记'}</p>
-              <p style="font-size:14px;margin-top:8px;">${filterDate ? '换个日期或写一篇吧' : '写下第一个甜蜜瞬间吧'}</p>
+        if(!filtered.length) diaryListEl.innerHTML = `<div class="empty-state"><div class="empty-emoji">📖</div><p>${filterDate?'该日期没有日记':'还没有日记'}</p><p style="font-size:14px;margin-top:8px;">${filterDate?'换个日期或写一篇吧':'写下第一个甜蜜瞬间吧'}</p></div>`;
+        else {
+          let h='';
+          filtered.forEach(e=>{
+            const mood=moodEmojiMap[e.mood]||'😊', preview=(e.content||'').substring(0,80);
+            h+=`<div class="card" data-id="${e.id}">
+              <div class="card-header">
+                ${e.avatar?`<div class="card-avatar"><img src="${e.avatar}" alt="头像"></div>`:`<div class="card-avatar" style="background:#FFE4E1; display:flex; align-items:center; justify-content:center; font-size:18px;">👤</div>`}
+                <div class="card-datetime"><span class="card-date">${shortDate(e.date)}</span><span class="card-time">${extractTime(e.date)}</span></div>
+                <span class="card-mood">${mood}</span>
+              </div>
+              <div class="card-title">${escapeHtml(e.title)||'无标题'}</div>
+              <div class="card-preview">${escapeHtml(preview)}${e.content&&e.content.length>80?'...':''}</div>
+              ${e.image?`<img src="${e.image}" class="card-thumbnail" alt="缩略图">`:''}
             </div>`;
-        } else {
-          let html = '';
-          filtered.forEach(entry => {
-            const moodEmoji = moodEmojiMap[entry.mood] || '😊';
-            const previewText = entry.content ? entry.content.substring(0, 60) : '';
-            const timeStr = extractTime(entry.date);
-            const avatarHtml = entry.avatar
-              ? `<div class="card-avatar"><img src="${entry.avatar}" alt="头像"></div>`
-              : `<div class="card-avatar" style="background:#FFE4E1; display:flex; align-items:center; justify-content:center; font-size:18px;">👤</div>`;
-            const thumbnailHtml = entry.image ? `<img src="${entry.image}" class="card-thumbnail" alt="缩略图">` : '';
-            html += `
-              <div class="card" data-id="${entry.id}">
-                <div class="card-header">
-                  ${avatarHtml}
-                  <div class="card-datetime">
-                    <span class="card-date">${shortDate(entry.date)}</span>
-                    <span class="card-time">${timeStr}</span>
-                  </div>
-                  <span class="card-mood">${moodEmoji}</span>
-                </div>
-                <div class="card-title">${escapeHtml(entry.title) || '无标题'}</div>
-                <div class="card-preview">${escapeHtml(previewText)}${entry.content && entry.content.length > 60 ? '...' : ''}</div>
-                ${thumbnailHtml}
-              </div>`;
           });
-          diaryListEl.innerHTML = html;
-
-          document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('click', function() {
-              openDetail(this.dataset.id);
-            });
-          });
+          diaryListEl.innerHTML=h;
+          document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',function(){openDetail(this.dataset.id);}));
         }
-
-        const clearBtn = document.getElementById('clearFilterBtn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', () => {
-            filterDate = null;
-            renderDiaryList();
-          });
-        }
+        document.getElementById('clearFilterBtn')?.addEventListener('click',()=>{filterDate=null;renderDiaryList();});
       }
 
-      function escapeHtml(text) {
-        if (!text) return '';
-        return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
-      }
+      function escapeHtml(t){return t?t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'):'';}
 
-      function openDetail(id) {
-        const entries = getEntries();
-        const entry = entries.find(e => e.id === id);
-        if (!entry) return;
-        currentEntryId = id;
-
-        const moodEmoji = moodEmojiMap[entry.mood] || '😊';
-        const moodLabel = moodLabelMap[entry.mood] || '开心';
-        const timeStr = extractTime(entry.date);
-        const avatarHtml = entry.avatar ? `<div class="detail-avatar"><img src="${entry.avatar}" alt="头像"></div>` : '';
-        const imageHtml = entry.image ? `<img src="${entry.image}" class="detail-image" alt="日记图片">` : '';
-
-        const html = `
-          <div class="detail-date">${formatDate(entry.date)}</div>
-          <div class="detail-time">${timeStr}</div>
-          ${avatarHtml}
-          <div class="detail-mood"><span class="detail-mood-tag">${moodEmoji} ${moodLabel}</span></div>
-          <div class="detail-title">${escapeHtml(entry.title) || '无标题'}</div>
-          ${imageHtml}
-          <div class="detail-content">${escapeHtml(entry.content)}</div>
+      function openDetail(id){
+        const e=getEntries().find(x=>x.id===id); if(!e) return; currentEntryId=id;
+        const mood=moodEmojiMap[e.mood]||'😊', label=moodLabelMap[e.mood]||'开心';
+        const html=`<div class="detail-date">${formatDate(e.date)}</div><div class="detail-time">${extractTime(e.date)}</div>
+          ${e.avatar?`<div class="detail-avatar"><img src="${e.avatar}" alt="头像"></div>`:''}
+          <div class="detail-mood"><span class="detail-mood-tag">${mood} ${label}</span></div>
+          <div class="detail-title">${escapeHtml(e.title)||'无标题'}</div>
+          ${e.image?`<img src="${e.image}" class="detail-image" alt="日记图片">`:''}
+          <div class="detail-content">${escapeHtml(e.content)}</div>
           <div class="detail-footer">❤️ 永远珍藏的瞬间 ❤️</div>
           <button class="export-btn" id="exportDiaryBtn">📸 导出为图片</button>
-          <button class="delete-btn" id="deleteEntryBtn">删除这篇日记</button>
-        `;
-        detailContent.innerHTML = html;
-        showView('detail');
-
-        document.getElementById('deleteEntryBtn')?.addEventListener('click', () => {
-          if (confirm('确定要删除这篇日记吗？')) {
-            deleteEntry(currentEntryId);
-            showView('home');
-          }
-        });
-
-        document.getElementById('exportDiaryBtn')?.addEventListener('click', exportDiaryAsImage);
+          <button class="delete-btn" id="deleteEntryBtn">删除这篇日记</button>`;
+        detailContent.innerHTML=html; showView('detail');
+        document.getElementById('deleteEntryBtn')?.addEventListener('click',()=>{if(confirm('确定删除？')){deleteEntry(currentEntryId);showView('home');}});
+        document.getElementById('exportDiaryBtn')?.addEventListener('click',exportDiaryAsImage);
       }
 
-      async function exportDiaryAsImage() {
-        const container = document.getElementById('detailContent');
-        if (!container) return;
-        if (!window.HTML2CANVAS_LOADED || typeof html2canvas === 'undefined') {
-          alert('导出图片功能需要加载 html2canvas 库，请检查网络连接后重试。');
+      async function exportDiaryAsImage(){
+        const container=document.getElementById('detailContent');
+        if(!container) return;
+        if(!window.HTML2CANVAS_LOADED||typeof html2canvas==='undefined'){
+          alert('导出功能需要加载 html2canvas 库，请检查网络后重试。');
           return;
         }
-        try {
-          const exportBtn = document.getElementById('exportDiaryBtn');
-          const deleteBtn = document.getElementById('deleteEntryBtn');
-          if (exportBtn) exportBtn.style.display = 'none';
-          if (deleteBtn) deleteBtn.style.display = 'none';
+        try{
+          const expBtn=document.getElementById('exportDiaryBtn'), delBtn=document.getElementById('deleteEntryBtn');
+          if(expBtn) expBtn.style.display='none';
+          if(delBtn) delBtn.style.display='none';
 
-          const canvas = await html2canvas(container, {
-            backgroundColor: '#FFF5F5',
-            scale: 1,          // 不缩放，保持原始大小，不压缩比例
-            useCORS: true,
-            allowTaint: true,
+          // 提高清晰度：scale 设为 2，相当于将画面放大两倍渲染，再输出，保持高质量
+          const canvas=await html2canvas(container,{
+            backgroundColor:'#FFF5F5',
+            scale: 2,           // 关键修改：由 1 改为 2
+            useCORS:true,
+            allowTaint:true
           });
 
-          if (exportBtn) exportBtn.style.display = '';
-          if (deleteBtn) deleteBtn.style.display = '';
+          if(expBtn) expBtn.style.display='';
+          if(delBtn) delBtn.style.display='';
 
-          const imgData = canvas.toDataURL('image/png'); // PNG 无损，不压缩
-          exportPreviewImg.src = imgData;
+          // 仍然使用 PNG 无损格式
+          exportPreviewImg.src=canvas.toDataURL('image/png');
           exportModal.classList.add('active');
-        } catch (err) {
-          alert('导出失败：' + err.message);
-          document.getElementById('exportDiaryBtn') && (document.getElementById('exportDiaryBtn').style.display = '');
-          document.getElementById('deleteEntryBtn') && (document.getElementById('deleteEntryBtn').style.display = '');
+        }catch(err){
+          alert('导出失败：'+err.message);
+          document.getElementById('exportDiaryBtn') && (document.getElementById('exportDiaryBtn').style.display='');
+          document.getElementById('deleteEntryBtn') && (document.getElementById('deleteEntryBtn').style.display='');
         }
       }
 
-      function deleteEntry(id) {
-        let entries = getEntries();
-        entries = entries.filter(e => e.id !== id);
-        saveEntries(entries);
+      function deleteEntry(id){const entries=getEntries().filter(e=>e.id!==id);saveEntries(entries);}
+      function resetWriteForm(){
+        titleInput.value=contentInput.value=''; imageDataUrl=avatarDataUrl=null; previewImage.style.display='none'; previewImage.src=''; photoInput.value=avatarInput.value='';
+        avatarPreview.innerHTML='<span style="font-size:24px; color:#ccc;">👤</span>'; selectedMood='sweet';
+        document.querySelectorAll('.mood-btn').forEach(b=>{b.classList.remove('active'); if(b.dataset.mood==='sweet') b.classList.add('active');});
+        const now=new Date(); dateInput.value=`${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}-${now.getDate().toString().padStart(2,'0')}`;
+        timeInput.value=`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
       }
 
-      function resetWriteForm() {
-        titleInput.value = '';
-        contentInput.value = '';
-        imageDataUrl = null;
-        avatarDataUrl = null;
-        previewImage.style.display = 'none';
-        previewImage.src = '';
-        photoInput.value = '';
-        avatarInput.value = '';
-        avatarPreview.innerHTML = '<span style="font-size:24px; color:#ccc;">👤</span>';
-        selectedMood = 'sweet';
-        document.querySelectorAll('.mood-btn').forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.dataset.mood === 'sweet') btn.classList.add('active');
-        });
-        const now = new Date();
-        dateInput.value = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}-${now.getDate().toString().padStart(2,'0')}`;
-        timeInput.value = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+      function saveDiary(){
+        const content=contentInput.value.trim(); if(!content){alert('写点内容吧');return;}
+        const dateVal=dateInput.value, timeVal=timeInput.value||'00:00'; if(!dateVal){alert('请选择日期');return;}
+        const combined=new Date(`${dateVal}T${timeVal}:00`); if(isNaN(combined.getTime())){alert('日期或时间无效');return;}
+        const entry={id:Date.now().toString(),title:titleInput.value.trim(),content,mood:selectedMood,date:combined.toISOString(),image:imageDataUrl||null,avatar:avatarDataUrl||null};
+        const entries=getEntries(); entries.push(entry); saveEntries(entries); resetWriteForm(); showView('home');
       }
 
-      function saveDiary() {
-        const content = contentInput.value.trim();
-        if (!content) { alert('写点内容吧'); return; }
-
-        const dateVal = dateInput.value;
-        const timeVal = timeInput.value || '00:00';
-        if (!dateVal) { alert('请选择日期'); return; }
-
-        const combined = new Date(`${dateVal}T${timeVal}:00`);
-        if (isNaN(combined.getTime())) { alert('日期或时间无效'); return; }
-
-        const entry = {
-          id: Date.now().toString(),
-          title: titleInput.value.trim(),
-          content: content,
-          mood: selectedMood,
-          date: combined.toISOString(),
-          image: imageDataUrl || null,
-          avatar: avatarDataUrl || null,
-        };
-
-        const entries = getEntries();
-        entries.push(entry);
-        saveEntries(entries);
-        resetWriteForm();
-        showView('home');
-      }
-
-      function openHistoryModal() {
-        const entries = getEntries();
-        const dateMap = {};
-        entries.forEach(e => {
-          const d = shortDate(e.date);
-          if (!dateMap[d]) dateMap[d] = 0;
-          dateMap[d]++;
-        });
-        const dates = Object.keys(dateMap).sort().reverse();
-        let html = '';
-        if (dates.length === 0) {
-          html = '<p style="text-align:center; color:#999;">暂无日记记录</p>';
-        } else {
-          dates.forEach(d => {
-            html += `<div class="date-list-item" data-date="${d}">
-              <span class="date-text">${d}</span>
-              <span class="count-badge">${dateMap[d]}篇</span>
-            </div>`;
-          });
-        }
-        historyDateList.innerHTML = html;
+      function openHistoryModal(){
+        const dateMap={}; getEntries().forEach(e=>{const d=shortDate(e.date); dateMap[d]=(dateMap[d]||0)+1;});
+        const dates=Object.keys(dateMap).sort().reverse();
+        historyDateList.innerHTML=dates.length?dates.map(d=>`<div class="date-list-item" data-date="${d}"><span class="date-text">${d}</span><span class="count-badge">${dateMap[d]}篇</span></div>`).join(''):'<p style="text-align:center;color:#999;">暂无日记记录</p>';
         historyModal.classList.add('active');
-
-        document.querySelectorAll('.date-list-item').forEach(item => {
-          item.addEventListener('click', function() {
-            filterDate = this.dataset.date;
-            historyModal.classList.remove('active');
-            renderDiaryList();
-          });
-        });
+        document.querySelectorAll('.date-list-item').forEach(i=>i.addEventListener('click',function(){filterDate=this.dataset.date;historyModal.classList.remove('active');renderDiaryList();}));
       }
 
-      // 事件绑定
-      addDiaryBtn.addEventListener('click', () => { resetWriteForm(); showView('write'); });
-      backFromWrite.addEventListener('click', () => {
-        if (titleInput.value.trim() || contentInput.value.trim() || imageDataUrl || avatarDataUrl) {
-          if (!confirm('日记尚未保存，确定返回吗？')) return;
-        }
-        resetWriteForm();
-        showView('home');
-      });
-      backFromDetail.addEventListener('click', () => showView('home'));
+      addDiaryBtn.addEventListener('click',()=>{resetWriteForm();showView('write');});
+      backFromWrite.addEventListener('click',()=>{if(titleInput.value.trim()||contentInput.value.trim()||imageDataUrl||avatarDataUrl){if(!confirm('日记尚未保存，确定返回吗？'))return;}resetWriteForm();showView('home');});
+      backFromDetail.addEventListener('click',()=>showView('home'));
+      moodSelector.addEventListener('click',e=>{const btn=e.target.closest('.mood-btn'); if(!btn) return; document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); selectedMood=btn.dataset.mood;});
+      photoBtn.addEventListener('click',()=>photoInput.click());
+      photoInput.addEventListener('change',e=>{const f=e.target.files[0]; if(!f) return; if(f.size>10*1024*1024){alert('照片不能超过10MB');return;} const r=new FileReader(); r.onload=ev=>{imageDataUrl=ev.target.result; previewImage.src=imageDataUrl; previewImage.style.display='block';}; r.readAsDataURL(f);});
+      avatarBtn.addEventListener('click',()=>avatarInput.click());
+      avatarInput.addEventListener('change',e=>{const f=e.target.files[0]; if(!f) return; if(f.size>5*1024*1024){alert('头像不能超过5MB');return;} const r=new FileReader(); r.onload=ev=>{avatarDataUrl=ev.target.result; avatarPreview.innerHTML=`<img src="${avatarDataUrl}" alt="头像预览">`;}; r.readAsDataURL(f);});
+      saveDiaryBtn.addEventListener('click',saveDiary);
+      settingsBtn.addEventListener('click',()=>{const cur=getAnniversary(); const def=cur?cur.substring(0,10):''; const nd=prompt('请输入恋爱纪念日 (YYYY-MM-DD)',def); if(nd===null)return; if(nd.trim()===''){localStorage.removeItem(ANNIVERSARY_KEY);updateBanner();return;} if(!/^\d{4}-\d{2}-\d{2}$/.test(nd.trim())){alert('格式错误');return;} const d=new Date(nd.trim()); if(isNaN(d.getTime())){alert('无效日期');return;} setAnniversary(nd.trim());updateBanner();});
+      historyBtn.addEventListener('click',openHistoryModal);
+      closeHistoryModal.addEventListener('click',()=>historyModal.classList.remove('active'));
+      closeExportModal.addEventListener('click',()=>exportModal.classList.remove('active'));
+      historyModal.addEventListener('click',e=>{if(e.target===historyModal)historyModal.classList.remove('active');});
+      exportModal.addEventListener('click',e=>{if(e.target===exportModal)exportModal.classList.remove('active');});
 
-      moodSelector.addEventListener('click', (e) => {
-        const btn = e.target.closest('.mood-btn');
-        if (!btn) return;
-        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedMood = btn.dataset.mood;
-      });
-
-      photoBtn.addEventListener('click', () => photoInput.click());
-      photoInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 10*1024*1024) { alert('照片不能超过10MB'); return; }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          imageDataUrl = ev.target.result;
-          previewImage.src = imageDataUrl;
-          previewImage.style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-      });
-
-      avatarBtn.addEventListener('click', () => avatarInput.click());
-      avatarInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 5*1024*1024) { alert('头像不能超过5MB'); return; }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          avatarDataUrl = ev.target.result;
-          avatarPreview.innerHTML = `<img src="${avatarDataUrl}" alt="头像预览">`;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      saveDiaryBtn.addEventListener('click', saveDiary);
-
-      settingsBtn.addEventListener('click', () => {
-        const current = getAnniversary();
-        const def = current ? current.substring(0,10) : '';
-        const newDate = prompt('请输入恋爱纪念日 (YYYY-MM-DD)', def);
-        if (newDate === null) return;
-        if (newDate.trim() === '') { localStorage.removeItem(ANNIVERSARY_KEY); updateBanner(); return; }
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate.trim())) { alert('格式错误'); return; }
-        const d = new Date(newDate.trim());
-        if (isNaN(d.getTime())) { alert('无效日期'); return; }
-        setAnniversary(newDate.trim());
-        updateBanner();
-      });
-
-      historyBtn.addEventListener('click', openHistoryModal);
-      closeHistoryModal.addEventListener('click', () => historyModal.classList.remove('active'));
-      closeExportModal.addEventListener('click', () => exportModal.classList.remove('active'));
-
-      historyModal.addEventListener('click', (e) => { if (e.target === historyModal) historyModal.classList.remove('active'); });
-      exportModal.addEventListener('click', (e) => { if (e.target === exportModal) exportModal.classList.remove('active'); });
-
-      updateBanner();
-      renderDiaryList();
+      updateBanner(); renderDiaryList();
     })();
   </script>
 </body>
